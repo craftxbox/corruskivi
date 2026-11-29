@@ -784,7 +784,8 @@ export function insertExtraActors() {
     };
 
     window.env.dialogueActors["fungus"] = {
-        image: "https://jooinn.com/images/mushroom-51.jpg",
+//        image: "https://jooinn.com/images/mushroom-51.jpg", /* rest in peace fungus pic */
+        image: "https://crxb.cc/fungus.png",
         element: "bastard",
         type: "portrait-contain portrait-static",
         voice: () => window.play("talkcroak", 0.7),
