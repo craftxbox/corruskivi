@@ -600,13 +600,19 @@ if (model) {
     model.setEOL(monaco.editor.EndOfLineSequence.LF);
     model.onDidChangeContent(() => {
         if (validateTimeout) clearTimeout(validateTimeout);
-        validateTimeout = setTimeout(() => {
-            validate(model);
-            validateJustFlakyFileHosts(model);
-        }, 500);
+        validateTimeout = setTimeout(validateAndSetMarkers, 500);
     });
-    validate(model);
-    validateJustFlakyFileHosts(model);
+
+    validateAndSetMarkers();
+}
+
+function validateAndSetMarkers() {
+    if (!model) return;
+
+    const markers: monaco.editor.IMarkerData[] = [];
+    validate(model).forEach((marker) => markers.push(marker));
+    validateJustFlakyFileHosts(model).forEach((marker) => markers.push(marker));
+    monaco.editor.setModelMarkers(model, "owner", markers);
 }
 
 export function getEditorContent(): string {

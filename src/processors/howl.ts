@@ -18,10 +18,12 @@ if (model) {
     model.onDidChangeContent(() => {
         if (validateTimeout) clearTimeout(validateTimeout);
         validateTimeout = setTimeout(() => {
-            validateJustFlakyFileHosts(model);
+            const markers = validateJustFlakyFileHosts(model);
+            monaco.editor.setModelMarkers(model, "owner", markers);
         }, 500);
     });
-    validateJustFlakyFileHosts(model);
+    const markers = validateJustFlakyFileHosts(model);
+    monaco.editor.setModelMarkers(model, "owner", markers);
 }
 
 let howls: { [key: string]: Howl } = {};

@@ -22,7 +22,8 @@ if (model) {
     model.onDidChangeContent(() => {
         if (validateTimeout) clearTimeout(validateTimeout);
         validateTimeout = setTimeout(() => {
-            validateJustFlakyFileHosts(model);
+            const markers = validateJustFlakyFileHosts(model);
+            monaco.editor.setModelMarkers(model, "owner", markers);
         }, 500);
     });
 
@@ -43,7 +44,8 @@ if (model) {
         if (actuallyFiltered) monaco.editor.setModelMarkers(model, "json", filtered);
     });
 
-    validateJustFlakyFileHosts(model);
+    const markers = validateJustFlakyFileHosts(model);
+    monaco.editor.setModelMarkers(model, "owner", markers);
 }
 
 export function getCustomActorsContent(): string {

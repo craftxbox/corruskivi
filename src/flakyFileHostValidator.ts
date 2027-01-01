@@ -25,7 +25,7 @@ Consider using a file host like https://filegarden.com/ that is not known to del
     }
 }
 
-export function validateJustFlakyFileHosts(model: monaco.editor.ITextModel) {
+export function validateJustFlakyFileHosts(model: monaco.editor.ITextModel): monaco.editor.IMarkerData[] {
     lines = model.getLinesContent();
     line = "";
     lineNumber = 0;
@@ -56,5 +56,5 @@ ${(e as Error).stack}`,
         });
     }
 
-    monaco.editor.setModelMarkers(model, "owner", markers);
+    return markers;
 }

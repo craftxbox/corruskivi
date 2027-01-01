@@ -16,7 +16,7 @@ let initialActorDefined: boolean | null = null;
 let initialTextDefined: boolean | null = null;
 let bgbehaviour: boolean | null = null;
 
-export function validate(model: monaco.editor.ITextModel) {
+export function validate(model: monaco.editor.ITextModel): monaco.editor.IMarkerData[] {
     lines = model.getLinesContent();
     markers = [];
     branches = { editorpreview: {} };
@@ -155,7 +155,7 @@ ${(e as Error).stack}`,
         });
     }
 
-    monaco.editor.setModelMarkers(model, "owner", markers);
+    return markers;
 }
 
 function checkCommandsAttachedToDialogue() {
